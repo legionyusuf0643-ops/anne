@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anneme Özel - Mutlu Anneler Günü</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #fff5f7;
+        }
+
+        /* Canvas for animated hearts and flowers */
+        #canvas-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 1;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffeef2 0%, #ffe0e6 50%, #ffd1dc 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://img.freepik.com/premium-vektor/guzel-ciceklerle-mutlu-anneler-gunu-yaratici-basligi_653528-4324.jpg?w=360') no-repeat center center;
+            background-size: cover;
+            opacity: 0.08;
+            z-index: -1;
+        }
+
+        .floating-flower {
+            position: absolute;
+            font-size: 2rem;
+            animation: float 6s ease-in-out infinite;
+            opacity: 0.6;
+        }
+
+        .floating-flower:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+        .floating-flower:nth-child(2) { top: 20%; right: 15%; animation-delay: 1s; }
+        .floating-flower:nth-child(3) { bottom: 20%; left: 20%; animation-delay: 2s; }
+        .floating-flower:nth-child(4) { bottom: 30%; right: 10%; animation-delay: 3s; }
+        .floating-flower:nth-child(5) { top: 50%; left: 5%; animation-delay: 1.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(10deg); }
+        }
+
+        .hero h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: #d63384;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        .hero .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: #a61e4d;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+        }
+
+        .heart-beat {
+            font-size: 4rem;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin: 20px 0;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.3); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.3); }
+            70% { transform: scale(1); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            animation: bounce 2s infinite;
+            font-size: 2rem;
+            color: #d63384;
+            cursor: pointer;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        /* Letter Section */
+        .letter-section {
+            position: relative;
+            z-index: 1;
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #fff5f7 0%, #ffffff 100%);
+        }
+
+        .envelope-container {
+            max-width: 800px;
+            margin: 0 auto;
+            perspective: 1000px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            background: #fff0f3;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(214, 51, 132, 0.15);
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+            border: 2px solid #ffc2d1;
+        }
+
+        .envelope:hover {
+            transform: translateY(-5px) rotateX(2deg);
+            box-shadow: 0 30px 80px rgba(214, 51, 132, 0.25);
+        }
+
+        .envelope-flap {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 80px;
+            background: #ff6b9d;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 5px 20px rgba(255, 107, 157, 0.4); }
+            50% { box-shadow: 0 5px 40px rgba(255, 107, 157, 0.7); }
+        }
+
+        .letter-content {
+            margin-top: 30px;
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .letter-header h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d63384;
+        }
+
+        .letter-header .date {
+            color: #888;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .letter-body {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.15rem;
+            line-height: 2;
+            color: #4a4a4a;
+            text-align: justify;
+        }
+
+        .letter-body p {
+            margin-bottom: 20px;
+            text-indent: 30px;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #ffd1dc 0%, #ffd1dc 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 0.3em;
+            background-position: 0 88%;
+            padding: 0 4px;
+            font-weight: 600;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 40px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #d63384;
+        }
+
+        /* Photo Gallery Section */
+        .gallery-section {
+            padding: 80px 20px;
+            background: linear-gradient(180deg, #ffffff 0%, #fff5f7 100%);
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            color: #d63384;
+            margin-bottom: 50px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .photo-card {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.4s ease;
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #ffe0e6, #ffc2d1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 50px rgba(214, 51, 132, 0.2);
+        }
+
+        .photo-card .icon {
+            font-size: 4rem;
+            margin-bottom: 10px;
+        }
+
+        .photo-card .caption {
+            font-family: 'Poppins', sans-serif;
+            color: #a61e4d;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Quote Section */
+        .quote-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #d63384 0%, #a61e4d 100%);
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .quote-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: moveBackground 20s linear infinite;
+        }
+
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 30px); }
+        }
+
+        .quote-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .quote-icon {
+            font-size: 4rem;
+            color: rgba(255,255,255,0.3);
+            margin-bottom: 20px;
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            color: white;
+            line-height: 1.8;
+            font-style: italic;
+        }
+
+        .quote-author {
+            margin-top: 20px;
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 40px 20px;
+            text-align: center;
+            background: #fff5f7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-hearts {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-text {
+            color: #d63384;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .envelope {
+                padding: 25px;
+            }
+            .letter-body {
+                font-size: 1rem;
+                line-height: 1.8;
+            }
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fff5f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease-out;
+        }
+
+        .loading-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-heart {
+            font-size: 3rem;
+            animation: heartbeat 1s infinite;
+        }
+
+        /* Sparkle effect */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: sparkle 2s linear infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loading-overlay" id="loading">
+        <div class="loading-heart">💝</div>
+    </div>
+
+    <!-- Animated Background Canvas -->
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="floating-flower">🌸</div>
+        <div class="floating-flower">🌺</div>
+        <div class="floating-flower">🌷</div>
+        <div class="floating-flower">💐</div>
+        <div class="floating-flower">🌹</div>
+        
+        <div class="heart-beat">💗</div>
+        <h1>Canım Annem</h1>
+        <p class="subtitle">Dünyanın En Güzel Annesine</p>
+        <div style="font-size: 1.2rem; color: #c2185b; margin-top: 10px; animation: fadeInUp 1.5s ease-out 1s both;">
+            Mutlu Anneler Günü! 🌸
+        </div>
+        <div class="scroll-indicator" onclick="document.getElementById('letter').scrollIntoView({behavior: 'smooth'})">
+            ↓
+        </div>
+    </section>
+
+    <!-- Letter Section -->
+    <section class="letter-section" id="letter">
+        <div class="envelope-container">
+            <div class="envelope">
+                <div class="envelope-flap">💌</div>
+                <div class="letter-content">
+                    <div class="letter-header">
+                        <h2>Sevgili Annem</h2>
+                        <div class="date">10 Mayıs 2026 - Anneler Günü</div>
+                    </div>
+                    <div class="letter-body">
+                        <p>
+                            Bugün senin günün, ama aslında her gün senin günün olmalı. Çünkü sen, <span class="highlight">dünyadaki en fedakar, en sevgi dolu ve en güçlü insansın</span>. Hayatımda yaptığım her şeyde, her başarımda senin emeğin, senin sevgin var.
+                        </p>
+                        <p>
+                            Çocukluğumdan bu yana bana öğrettiğin her şey, bana gösterdiğin her sabır, her gülümsemen ve her sarılmanda saklı. <span class="highlight">Senin ellerin, beni hayata hazırlayan eller.</span> Senin gözlerin, beni her zaman anlayan gözler. Senin kalbin, dünyadaki en saf ve en büyük sevgiyi taşıyan kalp.
+                        </p>
+                        <p>
+                            Bazen söyleyemediğim, ama her zaman hissettiğim şeyi bugün söylemek istiyorum: <span class="highlight">Seninle gurur duyuyorum.</span> Senin evladın olmakla gurur duyuyorum. Her zorlukta yanımda olduğun, her mutluluğumda gözlerinle benimle sevindiğin için teşekkür ederim.
+                        </p>
+                        <p>
+                            Annem, sen benim favori zorbamsın, benim ilk kahramanımsın, benim en büyük destekçimsin(opsiyonel). <span class="highlight">Seni çok seviyorum.</span> Bugün ve her gün, senin mutlu olmanı, sağlıklı olmanı ve hep gülümsemeni diliyorum.
+                        </p>
+                        <p style="text-align: center; font-style: italic; color: #d63384; font-size: 1.3rem; margin-top: 30px;">
+                            "Anne olmak bir seçim değil, bir kalp meselesidir. Ve senin kalbin, dünyadaki en güzel kalp."
+                        </p>
+                    </div>
+                    <div class="signature">
+                        Seni Çok Seven En Hayırlı Evladın 💕
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section">
+        <h2 class="section-title">Seni Anlatan Kelimeler</h2>
+        <div class="photo-grid">
+            <div class="photo-card">
+                <div class="icon">🤗</div>
+                <div class="caption">Sıcacık Sarılışın</div>
+            </div>
+            <div class="photo-card">
+                <div class="icon">🍲</div>
+                <div class="caption">Lezzetli Yemeklerin</div>
+            </div>
+            <div class="photo-card">
+                <div class="icon">🌟</div>
+                <div class="caption">Işıltılı Gülüşün</div>
+            </div>
+            <div class="photo-card">
+                <div class="icon">🛡️</div>
+                <div class="caption">Koruyucu Kanatların</div>
+            </div>
+            <div class="photo-card">
+                <div class="icon">💪</div>
+                <div class="caption">Güçlü Ruhun</div>
+            </div>
+            <div class="photo-card">
+                <div class="icon">❤️</div>
+                <div class="caption">Sonsuz Sevgin</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quote Section -->
+    <section class="quote-section">
+        <div class="quote-content">
+            <div class="quote-icon">❝</div>
+            <p class="quote-text">
+                Bir anne, çocuğunun kalbindeki ilk şarkıdır ve bu şarkı, ömrü boyunca onun ruhunda çalmaya devam eder.
+            </p>
+            <p class="quote-author">— Ünlü Söz Yazarı Yusuf Mirac ;))</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-hearts">💖 💗 💖</div>
+        <p class="footer-text">Ne Kadar Atışsakda, Anlaşamasakda Seni Çok Seviyorum Annem!</p>
+        <p style="color: #888; margin-top: 10px; font-size: 0.9rem;">2026 - Özel Anneler Günü Sadece Sana :))</p>
+    </footer>
+
+    <script>
+        // Loading screen
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loading').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Canvas Animation - Floating Hearts and Flowers
+        const canvas = document.getElementById('canvas-bg');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+        
+        const emojis = ['❤️', '💖', '💗', '💕', '💝', '🌸', '🌺', '🌷', '🌹', '💐', '✨', '⭐'];
+        
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            
+            reset() {
+                this.x = Math.random() * width;
+                this.y = height + Math.random() * 100;
+                this.size = Math.random() * 20 + 10;
+                this.speed = Math.random() * 1 + 0.5;
+                this.opacity = Math.random() * 0.5 + 0.1;
+                this.emoji = emojis[Math.floor(Math.random() * emojis.length)];
+                this.wobble = Math.random() * Math.PI * 2;
+                this.wobbleSpeed = Math.random() * 0.02 + 0.01;
+            }
+            
+            update() {
+                this.y -= this.speed;
+                this.wobble += this.wobbleSpeed;
+                this.x += Math.sin(this.wobble) * 0.5;
+                
+                if (this.y < -50) {
+                    this.reset();
+                }
+            }
+            
+            draw() {
+                ctx.globalAlpha = this.opacity;
+                ctx.font = `${this.size}px Arial`;
+                ctx.fillText(this.emoji, this.x, this.y);
+                ctx.globalAlpha = 1;
+            }
+        }
+        
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        
+        function init() {
+            resize();
+            particles = [];
+            for (let i = 0; i < 30; i++) {
+                const p = new Particle();
+                p.y = Math.random() * height;
+                particles.push(p);
+            }
+        }
+        
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            particles.forEach(p => {
+                p.update();
+                p.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        
+        window.addEventListener('resize', resize);
+        init();
+        animate();
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.envelope, .photo-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.8s ease-out, transform 0.8s ease-out';
+            observer.observe(el);
+        });
+
+        // Add sparkle effect on click
+        document.addEventListener('click', (e) => {
+            for (let i = 0; i < 5; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = e.clientX + (Math.random() - 0.5) * 50 + 'px';
+                sparkle.style.top = e.clientY + (Math.random() - 0.5) * 50 + 'px';
+                sparkle.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 2000);
+            }
+        });
+    </script>
+</body>
+</html>
